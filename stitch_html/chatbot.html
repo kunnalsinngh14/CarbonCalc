@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoMind - Sustainability Assistant</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Provided) -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#faf9f5",
+                        "on-tertiary-container": "#d7dcc9",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#334d33",
+                        "tertiary": "#44493b",
+                        "on-surface-variant": "#434840",
+                        "on-tertiary-fixed-variant": "#43493b",
+                        "on-primary-fixed-variant": "#324e2a",
+                        "surface-container-low": "#f4f4f0",
+                        "surface-tint": "#496640",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#506b4f",
+                        "surface-dim": "#dbdad6",
+                        "on-tertiary-fixed": "#181d11",
+                        "primary-fixed-dim": "#afd0a1",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f312e",
+                        "surface-container-high": "#e9e8e4",
+                        "surface-container-highest": "#e3e2df",
+                        "secondary": "#4a6549",
+                        "on-primary-fixed": "#062104",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ccebc7",
+                        "surface-bright": "#faf9f5",
+                        "primary": "#334f2b",
+                        "outline-variant": "#c3c8bd",
+                        "tertiary-container": "#5c6152",
+                        "tertiary-fixed": "#e0e5d1",
+                        "outline": "#73796f",
+                        "on-background": "#1b1c1a",
+                        "inverse-primary": "#afd0a1",
+                        "on-primary-container": "#c2e4b4",
+                        "secondary-fixed-dim": "#b0cfad",
+                        "background": "#faf9f5",
+                        "secondary-fixed": "#ccebc7",
+                        "primary-fixed": "#caecbc",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#4a6741",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f2f1ed",
+                        "on-surface": "#1b1c1a",
+                        "tertiary-fixed-dim": "#c4c9b6",
+                        "on-secondary-fixed": "#07200b",
+                        "surface-container": "#efeeea",
+                        "surface-variant": "#e3e2df"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "xl": "80px",
+                        "gutter": "20px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "caption": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Botanical Shadow for floating elements */
+        .shadow-botanical {
+            box-shadow: 0 10px 20px -5px rgba(51, 79, 43, 0.05); /* Soft primary tint */
+        }
+        
+        /* Custom Scrollbar for chat area to match minimalist aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e3e2df; /* surface-variant */
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c3c8bd; /* outline-variant */
+        }
+        
+        /* Ensure html/body take up full height for the app layout */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex h-screen overflow-hidden font-body-md text-body-md antialiased">
+<!-- JSON Component: SideNavBar -->
+<!-- Applying structural and style classes directly from the 'style_' keys -->
+<nav aria-label="Sidebar Navigation" class="h-screen w-64 hidden md:flex flex-col bg-surface-container-low dark:bg-surface-container-low p-md space-y-base flex-shrink-0 z-10 border-r border-transparent">
+<!-- Header area -->
+<div class="flex items-center space-x-sm mb-lg">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-botanical">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary" style="font-size: 20px; line-height: 28px;">EcoMind</h1>
+<p class="font-caption text-caption text-on-surface-variant">Sustainability AI</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-label-md text-label-md flex items-center justify-center space-x-xs hover:bg-surface-tint transition-all duration-200 shadow-botanical mb-md">
+<span class="material-symbols-outlined">add</span>
+<span>New Chat</span>
+</button>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto space-y-xs pr-2">
+<p class="font-caption text-caption text-outline mb-xs px-sm uppercase tracking-wider">Recent Conversations</p>
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">flight_takeoff</span>
+<span class="font-label-md text-label-md truncate">Offsetting my flight</span>
+</a>
+<!-- Active State Navigation (Determined by context, let's assume we are viewing a general chat, so none are 'active', or we highlight a generic one. For this prompt, it's a new query. Let's make 'Eco-friendly diet' an example of inactive, and assume the current chat is not in the history yet, or we'll just style them all as inactive as per prompt. Actually, prompt lists them as past conversations.) -->
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">electric_car</span>
+<span class="font-label-md text-label-md truncate">Are electric cars worth it?</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">restaurant</span>
+<span class="font-label-md text-label-md truncate">Eco-friendly diet</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">solar_power</span>
+<span class="font-label-md text-label-md truncate">Solar panels info</span>
+</a>
+</div>
+<!-- Footer area -->
+<div class="mt-auto space-y-xs pt-md border-t border-surface-variant">
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center space-x-sm px-sm py-sm text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</nav>
+<!-- Main Panel -->
+<main class="flex-1 flex flex-col h-screen relative bg-surface-bright">
+<!-- Mobile TopAppBar (Visible only on mobile, replacing sidebar header) -->
+<header class="md:hidden sticky top-0 z-50 flex justify-between items-center px-md py-base w-full bg-surface dark:bg-surface shadow-sm border-b-0 shadow-botanical">
+<div class="flex items-center space-x-sm">
+<button class="text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary dark:text-inverse-primary tracking-tight">EcoMind</h1>
+</div>
+<button class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</button>
+</header>
+<!-- Chat Canvas (Scrollable area) -->
+<div class="flex-1 overflow-y-auto w-full flex flex-col items-center p-md md:p-lg">
+<div class="w-full max-w-[800px] flex flex-col space-y-lg md:space-y-xl pb-[120px]">
+<!-- Initial Welcome / Intro (Optional, but good for empty state feel before chat starts, though we have a chat history. Let's just show the requested messages.) -->
+<div class="text-center mt-md mb-lg">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container text-on-primary-container shadow-botanical mb-sm">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">How can I help you live greener today?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Your personal sustainability assistant.</p>
+</div>
+<!-- User Message -->
+<div class="flex w-full justify-end">
+<div class="max-w-[85%] md:max-w-[70%] rounded-2xl rounded-tr-sm bg-surface text-on-surface border border-outline-variant p-md shadow-botanical">
+<p class="font-body-lg text-body-lg">What are some simple ways to reduce my household plastic waste?</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex w-full justify-start space-x-sm md:space-x-md">
+<!-- AI Avatar -->
+<div class="flex-shrink-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm mt-1">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<!-- AI Message Bubble (Tertiary color, no border per Style Guidance) -->
+<div class="max-w-[85%] md:max-w-[75%] rounded-2xl rounded-tl-sm bg-tertiary text-on-tertiary p-md md:p-lg shadow-botanical">
+<!-- AI Response Title with Embedded Icon -->
+<div class="flex items-center space-x-xs mb-sm pb-sm border-b border-on-tertiary/20">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+<span class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider">EcoMind Suggestion</span>
+</div>
+<p class="font-body-lg text-body-lg mb-md leading-relaxed">
+                            Reducing plastic waste is a great step toward sustainability! Here are some simple tips:
+                        </p>
+<ul class="space-y-sm font-body-md text-body-md">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mr-2 mt-1 text-[18px]">check_circle</span>
+<span><strong class="font-label-md font-bold text-on-tertiary">Switch to reusables:</strong> Use cloth bags, stainless steel water bottles, and glass containers.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mr-2 mt-1 text-[18px]">check_circle</span>
+<span><strong class="font-label-md font-bold text-on-tertiary">Buy in bulk:</strong> Choose products with minimal packaging or use refill stations.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mr-2 mt-1 text-[18px]">check_circle</span>
+<span><strong class="font-label-md font-bold text-on-tertiary">Avoid single-use:</strong> Say no to plastic straws, cutlery, and wrap.</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mr-2 mt-1 text-[18px]">check_circle</span>
+<span><strong class="font-label-md font-bold text-on-tertiary">Check labels:</strong> Look for products packaged in compostable or recyclable materials.</span>
+</li>
+</ul>
+<!-- Actions row for AI message -->
+<div class="mt-md pt-sm flex items-center space-x-sm">
+<button aria-label="Copy message" class="text-on-tertiary/70 hover:text-on-tertiary transition-colors flex items-center">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button aria-label="Helpful" class="text-on-tertiary/70 hover:text-on-tertiary transition-colors flex items-center">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span>
+</button>
+<button aria-label="Not helpful" class="text-on-tertiary/70 hover:text-on-tertiary transition-colors flex items-center">
+<span class="material-symbols-outlined text-[18px]">thumb_down</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area (Bottom Sticky) -->
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-surface-bright via-surface-bright to-transparent pt-lg pb-md px-md md:px-lg flex justify-center z-20 pointer-events-none">
+<div class="w-full max-w-[800px] pointer-events-auto bg-surface-container-lowest rounded-full shadow-botanical border border-outline-variant flex items-end p-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all duration-300">
+<button aria-label="Attach file" class="p-3 text-outline hover:text-primary transition-colors flex-shrink-0">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="flex-1 max-h-32 min-h-[48px] bg-transparent border-none focus:ring-0 resize-none py-3 px-2 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/50 m-0" placeholder="Ask about sustainability..." rows="1"></textarea>
+<!-- Primary action button for send -->
+<button aria-label="Send message" class="w-10 h-10 mb-1 mr-1 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Subtle text below input -->
+<div class="absolute bottom-2 w-full text-center z-20 pointer-events-none">
+<p class="font-caption text-caption text-on-surface-variant/60">EcoMind can make mistakes. Consider verifying important information.</p>
+</div>
+</main>
+</body></html>

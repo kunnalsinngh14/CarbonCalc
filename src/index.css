@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background-color: #FEFEF5;
+    color: #1A2E1A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bitter', Georgia, serif;
+  }
+
+  ::selection {
+    background-color: #B7E4C7;
+    color: #1B4332;
+  }
+}
+
+@layer components {
+  /* ── Nature Card ── */
+  .nature-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(194, 205, 186, 0.4);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.06);
+    transition: all 0.3s ease;
+  }
+
+  .nature-card:hover {
+    box-shadow: 0 8px 32px rgba(45, 106, 79, 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* ── Glass Card ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 1rem;
+  }
+
+  /* ── Eco Badge ── */
+  .eco-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: #B7E4C7;
+    color: #1B4332;
+  }
+
+  /* ── Nature Button ── */
+  .btn-nature {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 9999px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-nature-primary {
+    background: #2D6A4F;
+    color: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(45, 106, 79, 0.2);
+  }
+
+  .btn-nature-primary:hover {
+    background: #1B4332;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(45, 106, 79, 0.3);
+  }
+
+  .btn-nature-outline {
+    background: transparent;
+    color: #2D6A4F;
+    border: 2px solid #2D6A4F;
+  }
+
+  .btn-nature-outline:hover {
+    background: #2D6A4F;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  /* ── Section Divider ── */
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #2D6A4F, #52B788);
+    border-radius: 2px;
+  }
+
+  /* ── Progress Steps ── */
+  .wizard-step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .wizard-step-active {
+    background: #2D6A4F;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.2);
+  }
+
+  .wizard-step-completed {
+    background: #B7E4C7;
+    color: #1B4332;
+  }
+
+  .wizard-step-inactive {
+    background: #EFF2EB;
+    color: #7C8B75;
+  }
+
+  /* ── Stat Counter ── */
+  .stat-number {
+    font-family: 'Bitter', Georgia, serif;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1;
+    background: linear-gradient(135deg, #2D6A4F, #52B788);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Custom scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F5F7F2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C2CDBA;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7C8B75;
+  }
+
+  /* ── Input Focus ── */
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2D6A4F;
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+  }
+
+  /* ── Range Slider ── */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #E5E9DF;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2D6A4F;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #1B4332;
+  }
+
+  /* ── Animations ── */
+  .animate-stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-stagger > *:nth-child(1) { animation-delay: 0.1s; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 0.3s; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 0.4s; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}

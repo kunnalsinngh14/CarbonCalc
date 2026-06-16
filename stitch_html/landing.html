@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoBalance - Carbon Footprint Calculator &amp; Sustainability Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#d8e5be",
+                        "tertiary-container": "#969d90",
+                        "tertiary": "#596055",
+                        "on-surface": "#181d14",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#dfe5d6",
+                        "primary-fixed-dim": "#78dc77",
+                        "on-tertiary-fixed-variant": "#42493e",
+                        "surface-bright": "#f6fbec",
+                        "inverse-primary": "#78dc77",
+                        "on-tertiary-fixed": "#171d14",
+                        "secondary-fixed-dim": "#bfcba6",
+                        "on-secondary-fixed-variant": "#404a2e",
+                        "tertiary-fixed-dim": "#c2c9bb",
+                        "on-tertiary-container": "#2e352b",
+                        "surface-container-high": "#e4eadb",
+                        "on-primary-container": "#003c0b",
+                        "secondary-fixed": "#dbe7c1",
+                        "outline": "#6f7a6b",
+                        "tertiary-fixed": "#dee5d6",
+                        "inverse-on-surface": "#edf3e4",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#576244",
+                        "primary-fixed": "#94f990",
+                        "on-background": "#181d14",
+                        "surface-dim": "#d6dccd",
+                        "background": "#f6fbec",
+                        "primary": "#006e1c",
+                        "surface": "#f6fbec",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaf0e1",
+                        "primary-container": "#4caf50",
+                        "on-surface-variant": "#3f4a3c",
+                        "surface-container-low": "#f0f6e6",
+                        "on-secondary-container": "#5b6748",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006e1c",
+                        "inverse-surface": "#2c3228",
+                        "outline-variant": "#becab9",
+                        "surface-variant": "#dfe5d6",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#002204",
+                        "on-secondary-fixed": "#151e07",
+                        "on-primary-fixed-variant": "#005313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "xxl": "64px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "40px",
+                        "container-max": "1200px",
+                        "lg": "24px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "display-lg-mobile": ["Manrope"],
+                        "label-md": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-sm": ["Manrope"],
+                        "label-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(69, 75, 64, 0.08);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar from JSON -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm z-50">
+<div class="flex justify-between items-center px-margin-desktop max-w-container-max mx-auto py-md transition-all duration-200 ease-in-out">
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim">
+                EcoBalance
+            </div>
+<nav class="hidden md:flex space-x-lg font-body-md text-body-md">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Calculators</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">AI Assistant</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors" href="#">Impact</a>
+</nav>
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-full font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-200 shadow-sm">
+                Get Started
+            </button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative pt-xxl pb-xxl overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Lush green forest canopy seen from above, representing nature and environmental balance. The sunlight filters through the dense leaves, creating a bright, optimistic light-mode aesthetic. Soft, natural greens and earthy tones dominate the scene, evoking calm and sustainability." class="w-full h-full object-cover opacity-20" data-alt="Lush green forest canopy seen from above, representing nature and environmental balance. The sunlight filters through the dense leaves, creating a bright, optimistic light-mode aesthetic. Soft, natural greens and earthy tones dominate the scene, evoking calm and sustainability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo57BiZ10sya96g1wZ6Ol1OkXmkQ-RhX53FyCKzNfh0q_0r4B9GFsgJRO1TGOSbe04bmN4iwnQZwnflFgeVk4L2CBY3u_kld_1WLOhiPPWUXYc-_b-eOwEBjQS-LInEwSv02dSQFzP4fv0hXc0iAEDxeXCN28EVPmfQoCA9BoXZpkvEj7fqVx35Xbz99vMJzHGENxiPKXHaek9Au5GiGduZnmqfeCJG7UBTkz6kq9f_zJr45bwNyr-Thsd03V2uiJomApH72w2n8c"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/80 to-background"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-md">
+                Understand Your True <br class="hidden md:block"/> <span class="text-primary">Environmental Impact</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-xl">
+                EcoBalance is your personal sustainability assistant. Calculate your carbon footprint, get AI-driven eco-tips, and take meaningful steps towards a greener future.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-md">
+<button class="w-full sm:w-auto bg-primary text-on-primary px-xl py-md rounded-full font-label-lg text-label-lg hover:bg-surface-tint shadow-md transition-all duration-200 transform hover:-translate-y-1">
+                    Calculate Your Footprint
+                </button>
+<button class="w-full sm:w-auto bg-transparent border-2 border-primary text-primary px-xl py-md rounded-full font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200">
+                    Learn More
+                </button>
+</div>
+</div>
+</section>
+<!-- Impact Stats -->
+<section class="py-xl bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-low p-xl rounded-xl border border-outline-variant/30 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-display-lg text-primary mb-sm" style="font-variation-settings: 'FILL' 1;">public</span>
+<h3 class="font-display-lg text-display-lg text-on-surface mb-xs">4.7t</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Global Average CO2 per Person</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-low p-xl rounded-xl border border-outline-variant/30 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-display-lg text-primary mb-sm" style="font-variation-settings: 'FILL' 1;">forest</span>
+<h3 class="font-display-lg text-display-lg text-on-surface mb-xs">1M+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Trees Planted by Community</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-low p-xl rounded-xl border border-outline-variant/30 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-display-lg text-primary mb-sm" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+<h3 class="font-display-lg text-display-lg text-on-surface mb-xs">-15%</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Average User Emission Reduction</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Calculator Grid -->
+<section class="py-xxl">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Your Personal Impact Tools</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Break down your footprint by category and find targeted ways to improve.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Electricity -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start hover:shadow-lg transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Electricity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-grow">Calculate the impact of your home energy usage and appliances.</p>
+<a class="font-label-md text-label-md text-primary flex items-center hover:text-surface-tint group" href="#">
+                        Start Calculating 
+                        <span class="material-symbols-outlined ml-xs text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Vehicles -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start hover:shadow-lg transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Vehicles</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-grow">Measure emissions from your daily commute and road trips.</p>
+<a class="font-label-md text-label-md text-primary flex items-center hover:text-surface-tint group" href="#">
+                        Start Calculating 
+                        <span class="material-symbols-outlined ml-xs text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Flights -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start hover:shadow-lg transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Flights</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-grow">Assess the carbon cost of your domestic and international air travel.</p>
+<a class="font-label-md text-label-md text-primary flex items-center hover:text-surface-tint group" href="#">
+                        Start Calculating 
+                        <span class="material-symbols-outlined ml-xs text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Transit -->
+<div class="glass-card p-lg rounded-xl flex flex-col items-start hover:shadow-lg transition-shadow duration-300">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">train</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Transit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md flex-grow">Evaluate the efficiency of your public transportation choices.</p>
+<a class="font-label-md text-label-md text-primary flex items-center hover:text-surface-tint group" href="#">
+                        Start Calculating 
+                        <span class="material-symbols-outlined ml-xs text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant Feature -->
+<section class="py-xxl bg-surface-container-lowest border-y border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row items-center gap-xxl">
+<!-- Text Content -->
+<div class="w-full md:w-1/2">
+<div class="inline-flex items-center px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-md">
+<span class="material-symbols-outlined mr-xs text-sm">smart_toy</span>
+                        AI Powered
+                    </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Smarter Sustainability</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                        Meet your new eco-coach. Our AI assistant analyzes your footprint data to provide personalized, actionable tips that fit seamlessly into your lifestyle. Stop guessing and start making a real impact.
+                    </p>
+<ul class="space-y-sm mb-xl">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Personalized daily eco-challenges</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Real-time alternative suggestions</span>
+</li>
+<li class="flex items-start">
+<span class="material-symbols-outlined text-primary mr-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Automated goal tracking and reporting</span>
+</li>
+</ul>
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-lg text-label-lg hover:bg-surface-tint shadow-md transition-all duration-200">
+                        Try the Assistant
+                    </button>
+</div>
+<!-- Mockup -->
+<div class="w-full md:w-1/2 relative">
+<div class="absolute inset-0 bg-primary-container/10 rounded-[2rem] transform rotate-3 scale-105"></div>
+<div class="relative bg-surface rounded-[2rem] shadow-[0_12px_40px_rgba(69,75,64,0.12)] border border-outline-variant/30 overflow-hidden flex flex-col h-[500px]">
+<!-- Chat Header -->
+<div class="bg-surface-container p-md flex items-center border-b border-outline-variant/20">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-md text-on-primary">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface leading-tight">EcoBalance AI</h4>
+<span class="font-label-sm text-label-sm text-primary">Online</span>
+</div>
+</div>
+<!-- Chat Body -->
+<div class="flex-grow p-md overflow-y-auto space-y-md bg-surface-bright">
+<div class="flex justify-end">
+<div class="bg-surface-variant text-on-surface-variant p-sm rounded-2xl rounded-tr-none max-w-[80%] font-body-sm text-body-sm shadow-sm">
+                                    I just logged a 20-mile drive. How can I offset this?
+                                </div>
+</div>
+<div class="flex justify-start">
+<div class="bg-primary text-on-primary p-sm rounded-2xl rounded-tl-none max-w-[80%] font-body-sm text-body-sm shadow-sm">
+                                    That drive produced about 8kg of CO2. Consider trying a meatless dinner tonight, which can save roughly the same amount of emissions!
+                                </div>
+</div>
+<div class="flex justify-end">
+<div class="bg-surface-variant text-on-surface-variant p-sm rounded-2xl rounded-tr-none max-w-[80%] font-body-sm text-body-sm shadow-sm">
+                                    Good idea! Log it.
+                                </div>
+</div>
+<div class="flex justify-start">
+<div class="bg-primary text-on-primary p-sm rounded-2xl rounded-tl-none max-w-[80%] font-body-sm text-body-sm shadow-sm">
+                                    Done! Goal updated. You're 5% closer to your weekly reduction target. Keep it up! 🌿
+                                </div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-md bg-surface border-t border-outline-variant/20 flex items-center">
+<div class="flex-grow bg-surface-container-low rounded-full px-md py-sm flex items-center border border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant/50 flex-grow">Ask for eco tips...</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">send</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-xxl bg-surface-tint text-on-primary relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<pattern height="10" id="grid" patternunits="userSpaceOnUse" width="10">
+<path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+<rect fill="url(#grid)" height="100" width="100"></rect>
+</svg>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center relative z-10">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-md">Ready to make a difference?</h2>
+<p class="font-body-lg text-body-lg max-w-2xl mx-auto mb-xl opacity-90">
+                Join thousands of users tracking their progress and reducing their environmental impact. Start your sustainable journey today.
+            </p>
+<button class="bg-surface text-primary px-xl py-md rounded-full font-label-lg text-label-lg hover:bg-surface-container-low shadow-lg transition-all duration-200 transform hover:-translate-y-1">
+                Create Free Account
+            </button>
+</div>
+</section>
+<!-- Footer from JSON -->
+<footer class="w-full mt-xxl bg-surface-container dark:bg-surface-container-high">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-xl max-w-container-max mx-auto transition-all duration-200">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim mb-md md:mb-0">
+                EcoBalance
+            </div>
+<nav class="flex flex-wrap justify-center gap-md font-body-sm text-body-sm mb-md md:mb-0">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors" href="#">Methodology</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors" href="#">Resources</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-colors" href="#">API Access</a>
+</nav>
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface-variant text-center md:text-right">
+                © 2024 EcoBalance Sustainability. Carbon neutral since inception.
+            </div>
+</div>
+</footer>
+</body></html>
